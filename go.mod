@@ -1,7 +1,11 @@
-module github.com/leandrocurioso/mysql-packet-interceptor
+module dbproxy
 
-go 1.26.0
+go 1.23.11
 
-require github.com/go-sql-driver/mysql v1.9.3
+require (
+	github.com/go-sql-driver/mysql v1.9.3
+	github.com/lib/pq v1.12.1
+	gopkg.in/yaml.v3 v3.0.1
+)
 
 require filippo.io/edwards25519 v1.1.0 // indirect

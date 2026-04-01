@@ -1,14 +1,25 @@
+version: '3.8'
+
 services:
+  postgres:
+    image: postgres:15
+    environment:
+      POSTGRES_USER: testuser
+      POSTGRES_PASSWORD: testpassword
+      POSTGRES_DB: testdb
+      POSTGRES_HOST_AUTH_METHOD: trust
+    command: postgres -c ssl=off
+    ports:
+      - "5432:5432"
+
   mysql:
-    image: mysql:8.4
-    container_name: mysql-interceptor-db
+    image: mysql:8.0
+    environment:
+      MYSQL_ROOT_PASSWORD: testpassword
+      MYSQL_DATABASE: testdb
+      MYSQL_USER: testuser
+      MYSQL_PASSWORD: testpassword
+    # Need to skip grant tables or use native password for simpler testing
+    command: --default-authentication-plugin=mysql_native_password
     ports:
       - "3306:3306"
-    environment:
-      MYSQL_ROOT_PASSWORD: root
-      MYSQL_DATABASE: testdb
-    volumes:
-      - mysql-data:/var/lib/mysql
-
-volumes:
-  mysql-data:
